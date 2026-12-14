@@ -12,8 +12,8 @@ OpenWrt 25.12.x firmware build support for Netcore N60 Pro routers modded with 5
 - **Wireless**: Full `wpad-mbedtls` replacing `wpad-basic-mbedtls`, supporting 802.11s mesh, 802.11k/v/r fast roaming, and WPA3 Personal (SAE) / Enterprise.
 - **Web Interface**: LuCI with `luci-theme-argon` and Simplified Chinese language pack (`CONFIG_LUCI_LANG_zh_Hans`).
 - **Proxy Services**: PassWall with Sing-Box core (`sing-box`, `chinadns-ng`, `dns2socks`, `tcping`, `v2ray-geodata`). Non-essential engines (Rust, Xray, Shadowsocks) are excluded to minimize build time and image size.
-- **VPN & Networking**: Built-in WireGuard (`kmod-wireguard`, `wireguard-tools`) and Tailscale snapshot (v1.102.3, Taildrop enabled).
-- **USB & Printing**: Built-in `kmod-usb-printer` and `p910nd` print server with LuCI management interface.
+- **VPN & Networking**: Built-in WireGuard (`kmod-wireguard`, `wireguard-tools`) and Tailscale snapshot (v1.104.6, Taildrop enabled).
+- **USB & Printing**: Built-in `kmod-usb-printer`, `p910nd` print server with LuCI management interface, USB tethering/Ethernet drivers (`kmod-usb-net-rndis`, `kmod-usb-net-cdc-ncm`, `kmod-usb-net-cdc-ether`), and `usbutils` (`lsusb`).
 - **Bridge Offloading**: Pre-installed and auto-enabled `bridger` (eBPF/tc bridge datapath accelerator) for optimal wireless-to-wired bridge forwarding and WED offload in Dumb AP mode.
 - **Official kmod Compatibility**: Kernel vermagic is synchronized with the official OpenWrt 25.12.6 release (`f0a7348f9cb959e1bf4d0447669b031e`), allowing official `kmod-*` packages to be installed directly via `apk add`. Official kmods repository is pre-configured.
 

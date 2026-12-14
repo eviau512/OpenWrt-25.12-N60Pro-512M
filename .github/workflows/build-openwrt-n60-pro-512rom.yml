@@ -114,6 +114,7 @@ jobs:
           fi
           if [ -d "$GITHUB_WORKSPACE/packages/tailscale" ]; then
             echo "Adding Tailscale snapshot package..."
+            rm -rf openwrt/package/feeds/packages/tailscale openwrt/package/tailscale
             cp -r "$GITHUB_WORKSPACE/packages/tailscale" openwrt/package/tailscale
           fi
           if [ -f "$GITHUB_WORKSPACE/.vermagic" ]; then
