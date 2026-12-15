@@ -117,6 +117,19 @@ jobs:
             rm -rf openwrt/package/feeds/packages/tailscale openwrt/package/tailscale
             cp -r "$GITHUB_WORKSPACE/packages/tailscale" openwrt/package/tailscale
           fi
+          if [ -d "$GITHUB_WORKSPACE/packages/fullconenat-nft" ]; then
+            echo "Adding fullconenat-nft (kmod-nft-fullcone) package..."
+            rm -rf openwrt/package/fullconenat-nft
+            cp -r "$GITHUB_WORKSPACE/packages/fullconenat-nft" openwrt/package/fullconenat-nft
+          fi
+          if [ -d "$GITHUB_WORKSPACE/patches/fullcone" ]; then
+            echo "Applying fullcone userspace patches (libnftnl, nftables, firewall4)..."
+            mkdir -p openwrt/package/libs/libnftnl/patches openwrt/package/network/utils/nftables/patches openwrt/package/network/config/firewall4/patches
+            cp "$GITHUB_WORKSPACE"/patches/fullcone/libnftnl/*.patch openwrt/package/libs/libnftnl/patches/
+            grep -q '^PKG_FIXUP:=autoreconf' openwrt/package/libs/libnftnl/Makefile || sed -i '/^PKG_INSTALL:=1/i PKG_FIXUP:=autoreconf' openwrt/package/libs/libnftnl/Makefile
+            cp "$GITHUB_WORKSPACE"/patches/fullcone/nftables/*.patch openwrt/package/network/utils/nftables/patches/
+            cp "$GITHUB_WORKSPACE"/patches/fullcone/firewall4/*.patch openwrt/package/network/config/firewall4/patches/
+          fi
           if [ -f "$GITHUB_WORKSPACE/.vermagic" ]; then
             cp "$GITHUB_WORKSPACE/.vermagic" openwrt/.vermagic
           fi

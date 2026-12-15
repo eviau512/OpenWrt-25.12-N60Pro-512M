@@ -12,8 +12,8 @@
 - **无线组件**：预装完整版 `wpad-mbedtls`，替代精简版 `wpad-basic-mbedtls`，支持 802.11s Mesh、802.11k/v/r 快速漫游及 WPA3 个人版（SAE）/ 企业版。
 - **管理界面**：集成 LuCI Web 控制面板、`luci-theme-argon` 主题及简体中文语言包。
 - **代理支持**：内置 PassWall 及 Sing-Box 核心（包含 `sing-box`、`chinadns-ng`、`dns2socks`、`tcping`、`v2ray-geodata`）。已排除 Rust、Xray、Shadowsocks 等额外组件以缩短构建时间并精简固件体积。
-- **VPN 与组网**：内置 WireGuard（`kmod-wireguard`、`wireguard-tools`）与 Tailscale snapshot 最新版（v1.104.6，已开启 Taildrop）。
-- **USB 与打印服务**：内置 `kmod-usb-printer` 驱动与 `p910nd` 网络打印机共享服务（附 LuCI 控制面板），以及 USB 网络共享/网卡驱动（`kmod-usb-net-rndis`、`kmod-usb-net-cdc-ncm`、`kmod-usb-net-cdc-ether`）与 `usbutils`（`lsusb`）。
+- **VPN 与组网**：内置 WireGuard（`kmod-wireguard`、`wireguard-tools`）、Tailscale snapshot 最新版（v1.104.6，已开启 Taildrop）、Full Cone NAT（`kmod-nft-fullcone` 及 `libnftnl`/`nftables`/`firewall4` 全锥 NAT 支持）、`kmod-tcp-bbr` 拥塞控制与 `kmod-sched` 调度模块。
+- **USB 与打印服务**：内置 `kmod-usb-printer` 驱动与 `p910nd` 网络打印机共享服务（附 LuCI 控制面板），以及 USB 网络共享 / 网卡 / 4G/5G WWAN 驱动（`kmod-usb-net-rndis`、`kmod-usb-net-cdc-ncm`、`kmod-usb-net-cdc-ether`、`kmod-usb-net-qmi-wwan`、`kmod-usb-net-cdc-mbim`）与 `usbutils`（`lsusb`）。
 - **网桥加速**：预装并默认启用 `bridger`（基于 eBPF/tc 的桥接数据流加速服务），优化有线/无线桥接转发效率并支持 Dumb AP 模式下的 WED 硬件加速。
 - **官方 kmod 驱动兼容**：内核 Vermagic 对齐官方 OpenWrt 25.12.6 发布哈希（`f0a7348f9cb959e1bf4d0447669b031e`），预置官方 kmods 仓库，可直接使用 `apk add kmod-*` 在线安装任意官方内核驱动。
 
