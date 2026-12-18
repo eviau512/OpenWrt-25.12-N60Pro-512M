@@ -113,9 +113,13 @@ jobs:
             rm -rf openwrt/package/openwrt-passwall-packages/{shadowsocks-rust,shadowsocksr-libev,xray-core,xray-plugin,v2ray-plugin,simple-obfs,hysteria,naiveproxy,shadow-tls}
           fi
           if [ -d "$GITHUB_WORKSPACE/packages/tailscale" ]; then
-            echo "Adding Tailscale snapshot package..."
+            echo "Adding Tailscale package..."
             rm -rf openwrt/package/feeds/packages/tailscale openwrt/package/tailscale
             cp -r "$GITHUB_WORKSPACE/packages/tailscale" openwrt/package/tailscale
+            if [ -f openwrt/feeds/packages/lang/golang/golang1.27/Makefile ] && grep -q '^GO_VERSION_PATCH:=1$' openwrt/feeds/packages/lang/golang/golang1.27/Makefile; then
+              sed -i 's/^GO_VERSION_PATCH:=1$/GO_VERSION_PATCH:=5/' openwrt/feeds/packages/lang/golang/golang1.27/Makefile
+              sed -i 's/^PKG_HASH:=.*/PKG_HASH:=72b8bac669666b1a72706f0703babf8936f316183afd4cdc479adb2a59b34779/' openwrt/feeds/packages/lang/golang/golang1.27/Makefile
+            fi
           fi
           if [ -d "$GITHUB_WORKSPACE/packages/fullconenat-nft" ]; then
             echo "Adding fullconenat-nft (kmod-nft-fullcone) package..."

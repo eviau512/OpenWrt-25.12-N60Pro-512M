@@ -8,12 +8,12 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=tailscale
-PKG_VERSION:=1.104.6
+PKG_VERSION:=1.106.7
 PKG_RELEASE:=1
 
 PKG_SOURCE:=$(PKG_NAME)-$(PKG_VERSION).tar.gz
 PKG_SOURCE_URL:=https://codeload.github.com/tailscale/tailscale/tar.gz/v$(PKG_VERSION)?
-PKG_HASH:=a6ea0771776ab9d3b93147cc221ad02f1b75073ce34380bb29d58b7df9863f44
+PKG_HASH:=2d94275c1370e6cf1e759fb292ba2b9907cf96de53094b9af19b12ae52abc38e
 
 PKG_MAINTAINER:=Zephyr Lykos <self@mochaa.ws>, \
 		Sandro Jäckel <sandro.jaeckel@gmail.com>
@@ -52,11 +52,6 @@ endef
 define Package/tailscale/conffiles
 /etc/config/tailscale
 /etc/tailscale/
-endef
-
-define Build/Prepare
-	$(call Build/Prepare/Default)
-	sed -i 's/^go 1\.27\.[0-9]*/go 1.27.1/' $(PKG_BUILD_DIR)/go.mod
 endef
 
 define Package/tailscale/install
